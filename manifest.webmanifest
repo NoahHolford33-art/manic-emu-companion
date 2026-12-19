@@ -1,0 +1,17 @@
+{
+  "name": "Retro Hub \u2014 Manic EMU Companion",
+  "short_name": "Retro Hub",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090b17",
+  "theme_color": "#090b17",
+  "description": "Offline-first retro game collection organizer and save vault.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

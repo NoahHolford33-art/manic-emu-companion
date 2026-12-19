@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Retro Hub">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<title>Retro Hub — Manic EMU Companion</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+  <div><div class="eyebrow">PLAYER ONE / OFFLINE MODE</div><h1>RETRO<span>HUB</span></h1></div>
+  <div class="status"><i></i><span id="netStatus">READY</span></div>
+</header>
+<nav class="tabs" aria-label="Main navigation">
+  <button class="tab active" data-view="home">⌂<small>Home</small></button>
+  <button class="tab" data-view="library">▦<small>Library</small></button>
+  <button class="tab" data-view="skins">◈<small>Controls</small></button>
+  <button class="tab" data-view="lab">ϟ<small>Performance</small></button>
+  <button class="tab" data-view="saves">▣<small>Saves</small></button>
+</nav>
+
+<main>
+<section class="view active" id="home">
+  <div class="hero">
+    <div class="hero-copy"><div class="eyebrow cyan">YOUR PERSONAL GAME ROOM</div>
+      <h2>LEVEL UP<br>YOUR <em>COLLECTION.</em></h2>
+      <p>One place for every era of gaming.</p>
+      <button class="primary" data-go="library">OPEN LIBRARY <b>↗</b></button>
+    </div>
+    <div class="pixel-art" aria-hidden="true"><div class="sun"></div><div class="pixel-console">▰<br>▰</div><div class="floor"></div><span class="pixel-label">INSERT<br>MEMORIES</span></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span id="gameCount">0</span><small>GAMES</small></div>
+    <div class="stat"><span id="systemCount">0</span><small>SYSTEMS</small></div>
+    <div class="stat"><span id="favCount">0</span><small>FAVORITES</small></div>
+  </div>
+  <div class="section-head"><div><div class="eyebrow">YOUR LINEUP</div><h3>Recently added</h3></div><button class="text-btn" data-go="library">VIEW ALL →</button></div>
+  <div id="recentGames" class="game-list empty">Your collection starts here. Add a game in Library.</div>
+  <div class="note-card"><span class="note-icon">✦</span><div><b>Companion, not emulator</b><p>This app organizes your collection and backups. Open Manic EMU separately to play games or change emulator settings.</p></div></div>
+</section>
+
+<section class="view" id="library">
+  <div class="page-heading"><div class="eyebrow cyan">YOUR COLLECTION</div><h2>GAME LIBRARY</h2><p>Keep every console generation in one place.</p></div>
+  <div class="toolbar"><input id="search" type="search" placeholder="Search your games…" aria-label="Search games"><button class="primary compact" id="addGameBtn">＋ ADD</button></div>
+  <div class="filters" id="filters"></div>
+  <div id="gameList" class="game-list empty">No games yet. Add a title to get started.</div>
+</section>
+
+<section class="view" id="skins">
+  <div class="page-heading"><div class="eyebrow cyan">MAKE IT YOURS</div><h2>CONTROL STUDIO</h2><p>Preview a style for your favorite era.</p></div>
+  <div class="style-picker" id="stylePicker">
+    <button class="selected" data-style="PlayStation">PS</button><button data-style="Xbox">XB</button><button data-style="Nintendo">N</button><button data-style="Arcade">8-BIT</button>
+  </div>
+  <div class="controller" id="controller">
+    <div class="controller-top"><span id="controllerName">PLAYSTATION LAYOUT</span><span class="live-dot">● PREVIEW</span></div>
+    <div class="controller-body">
+      <div class="dpad"><b>▲</b><div><b>◀</b><b>●</b><b>▶</b></div><b>▼</b></div>
+      <div class="face-buttons"><b class="btn-y">△</b><div><b class="btn-x">□</b><b class="btn-b">○</b></div><b class="btn-a">×</b></div>
+    </div>
+    <div class="controller-bottom"><span>SELECT</span><span>START</span></div>
+  </div>
+  <div class="note-card"><span class="note-icon">ⓘ</span><div><b>Preview only</b><p>This visual doesn't change Manic EMU's actual touch controls. Install a compatible skin through Manic EMU's own skin settings.</p></div></div>
+  <div class="section-head"><div><div class="eyebrow">LOOK PRESETS</div><h3>Choose a vibe</h3></div></div>
+  <div class="preset-grid">
+    <button class="preset" data-preset="Neon arcade"><span class="swatches neon"></span><b>Neon arcade</b><small>Electric glow</small></button>
+    <button class="preset" data-preset="Classic charcoal"><span class="swatches charcoal"></span><b>Classic charcoal</b><small>Stealth mode</small></button>
+    <button class="preset" data-preset="Pixel 8-bit"><span class="swatches pixel"></span><b>Pixel 8-bit</b><small>Old-school</small></button>
+    <button class="preset" data-preset="Glass future"><span class="swatches glass"></span><b>Glass future</b><small>Clean and bright</small></button>
+  </div>
+  <p class="small-muted" id="presetStatus">Current preset: Neon arcade</p>
+</section>
+
+<section class="view" id="lab">
+  <div class="page-heading"><div class="eyebrow cyan">TUNE YOUR SETUP</div><h2>PERFORMANCE LAB</h2><p>Simple checks for smoother sessions.</p></div>
+  <div class="tip-list">
+    <article class="tip"><span>01</span><div><b>Start with default settings</b><p>Test a game before changing graphics or speed options. Adjust one setting at a time.</p></div></article>
+    <article class="tip"><span>02</span><div><b>Watch device temperature</b><p>If your iPhone gets hot, pause and let it cool. Heat can reduce performance.</p></div></article>
+    <article class="tip"><span>03</span><div><b>Keep resolution reasonable</b><p>Higher internal resolution can look sharper but may slow demanding games. Lower it if frames drop.</p></div></article>
+    <article class="tip"><span>04</span><div><b>Check storage space</b><p>Leave room for game data, caches, and save backups. Keep iOS and Manic EMU updated.</p></div></article>
+  </div>
+  <div class="section-head"><div><div class="eyebrow">SYSTEM NOTES</div><h3>Quick reminders</h3></div></div>
+  <div class="note-card"><span class="note-icon">PS2</span><div><b>Demanding systems vary by game</b><p>PS2, GameCube/Wii and 3DS titles can need different settings. There isn't one universal best configuration.</p></div></div>
+  <div class="note-card"><span class="note-icon">✓</span><div><b>Change settings inside Manic EMU</b><p>This companion gives guidance only; it cannot read or automatically modify the emulator's private settings.</p></div></div>
+</section>
+
+<section class="view" id="saves">
+  <div class="page-heading"><div class="eyebrow cyan">KEEP YOUR PROGRESS SAFE</div><h2>SAVE VAULT</h2><p>Store exported save files on this device.</p></div>
+  <div class="upload-box"><div class="upload-icon">⇧</div><b>Import a save backup</b><p>Choose a file you have exported from Manic EMU or saved in Files.</p><label class="primary upload-button">CHOOSE FILES<input id="saveInput" type="file" multiple></label></div>
+  <div class="section-head"><div><div class="eyebrow">LOCAL ARCHIVE</div><h3>Your backups</h3></div><span class="count-pill" id="backupCount">0 FILES</span></div>
+  <div id="backupList" class="game-list empty">No backups stored yet.</div>
+  <div class="warning">iPhone apps are sandboxed. This vault cannot directly access Manic EMU's private saves. Export a compatible save first, then import it here. Some save states are emulator/core-specific and may not transfer between versions.</div>
+</section>
+</main>
+<footer><span>RETROHUB // MANIC EMU COMPANION</span><span>BUILT FOR PLAYER ONE</span></footer>
+</div>
+
+<dialog id="gameDialog">
+<form method="dialog" id="gameForm">
+  <div class="dialog-head"><div><div class="eyebrow cyan">ADD TO COLLECTION</div><h3>New game</h3></div><button class="close" value="cancel" aria-label="Close">×</button></div>
+  <label>Game title<input id="gameTitle" required maxlength="70" placeholder="e.g. Gran Turismo 4"></label>
+  <label>Console<select id="gameConsole"></select></label>
+  <label>Genre <input id="gameGenre" maxlength="40" placeholder="Racing, RPG, Platformer…"></label>
+  <label>Notes <textarea id="gameNotes" rows="2" placeholder="Optional notes"></textarea></label>
+  <button class="primary full" id="saveGame" value="default">SAVE TO LIBRARY</button>
+</form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
